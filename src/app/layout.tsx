@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Inter, Caveat } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { site } from "@/config/site";
+import { fontVariables } from "./fonts";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HideOnHome from "@/components/layout/HideOnHome";
@@ -10,13 +10,8 @@ import { CookieBanner, WhatsAppFloat } from "@/components/layout/Floating";
 import LazyMotion from "@/components/motion/LazyMotion";
 import JsonLd from "@/components/seo/JsonLd";
 
-/* Seule Geist (boutons, interface) est préchargée : les autres polices se chargent quand une page en a
-   besoin, sans bloquer le premier affichage (préchargées toutes ensemble, elles pesaient 250 Ko). */
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", weight: ["400", "500", "600"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500"], preload: false });
-/* Newsreader (titres) est servie depuis public/fonts (voir globals.css) : elle est préchargée uniquement sur
-   les pages qui ont un en-tête de page (PageHeader), pas sur l'accueil qui ne l'utilise pas. */
-const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", weight: ["400"], preload: false });
+/* Polices (Geist préchargée, Inter et Caveat à la demande, Newsreader depuis public/fonts) : déclarées dans
+   ./fonts.ts, partagées avec la page 404 globale. */
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr-BE"
-      className={`${geist.variable} ${inter.variable} ${caveat.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <head>
