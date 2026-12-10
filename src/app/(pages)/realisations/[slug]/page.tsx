@@ -12,6 +12,10 @@ import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Seules les réalisations connues au build existent : une autre adresse (/realisations/xyz) répond 404 sans aucun
+// rendu par requête (comme /services/[service]). Incident du 06/12/2026 : coût CPU des adresses inexistantes.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }

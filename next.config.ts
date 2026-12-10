@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Page 404 globale pré-générée (src/app/global-not-found.tsx) : une adresse inconnue ne déclenche plus aucun rendu
+  // par requête (incident du 06/12/2026 : scans automatisés, dépassements CPU, réponses 503).
+  experimental: { globalNotFound: true },
   // experimental.inlineCss a été testé : Next intègre alors le CSS DEUX fois dans le HTML (balise <style>
   // + données d'hydratation), soit +25 Ko gzip par page ; le premier affichage était plus lent. Non retenu.
   // Photos : fichiers locaux pré-générés (public/photos, AVIF + WebP, « npm run photos ») affichés par le
